@@ -9,7 +9,7 @@ import {restaurants,eta} from './catalogue.js';
 import {allergenNames,cartConflict} from './public/food-rules.js';
 import {commerceApi,runCommerceTool} from './commerce-tools.js';
 import {findMeals,rankNamedMeals} from './public/planner.js';
-const carts=new Map(), orders=new Map(), profiles=new Map(), previews=new Map(), users=new Map(), tokens=new Map();
+const carts=new Map(), orders=new Map(), profiles=new Map(), previews=new Map(), users=new Map(), tokens=new Map(), groupOrders=new Map();
 function hashPassword(password,salt=randomBytes(16).toString('hex')){
  return {salt,passwordHash:scryptSync(String(password),salt,64).toString('hex')};
 }
@@ -167,6 +167,28 @@ http.createServer(async(req,res)=>{
    profiles.set(session,next);
    if(authUserId&&users.has(authUserId))Object.assign(users.get(authUserId),next);
    persist();return reply(res,200,next);
+  }
+  if(p==='/api/group-orders'&&req.method==='POST'){
+   const groupId=randomBytes(4).toString('hex');
+   groupOrders.set(groupId,{id:groupId,created:Date.now(),items:[]});
+   return reply(res,200,{groupId,sharePath:'/?group='+groupId});
+  }
+  if(/^\/api\/group-orders\/[a-f0-9]+$/.test(p)&&req.method==='GET'){
+   const g=groupOrders.get(p.split('/')[3]);
+   if(!g)return reply(res,404,{error:'Group order not found'});
+   const total=g.items.reduce((s,x)=>s+x.price*x.quantity,0);
+   return reply(res,200,{...g,total,count:g.items.reduce((s,x)=>s+x.quantity,0)});
+  }
+  if(/^\/api\/group-orders\/[a-f0-9]+\/items$/.test(p)&&req.method==='POST'){
+   const g=groupOrders.get(p.split('/')[3]);
+   if(!g)return reply(res,404,{error:'Group order not found'});
+   const r=restaurants.find(r=>r.id===body.restaurantId),d=r?.dishes.find(d=>d.id===body.dishId);
+   if(!r?.is_open||!d)return reply(res,400,{error:'Dish unavailable'});
+   const qty=Number.isInteger(body.quantity)&&body.quantity>=1&&body.quantity<=20?body.quantity:1;
+   const member=String(body.memberName||'Friend').trim().slice(0,40)||'Friend';
+   g.items.push({member,restaurantId:r.id,restaurantName:r.name,dishId:d.id,name:d.name,price:d.price,quantity:qty});
+   const total=g.items.reduce((s,x)=>s+x.price*x.quantity,0);
+   return reply(res,200,{...g,total,count:g.items.reduce((s,x)=>s+x.quantity,0)});
   }
   if(p==='/api/restaurants'&&req.method==='GET'){
    const f=url.searchParams, city=f.get('city'), cuisine=f.get('cuisine'), diet=f.get('diet');

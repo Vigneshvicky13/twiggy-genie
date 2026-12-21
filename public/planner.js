@@ -9,8 +9,19 @@ export function findMeals(restaurants,{city,diet,allergens=[],budget=Infinity,sp
  ).sort((a,b)=>b.d.rating-a.d.rating||a.d.price-b.d.price);
 }
 
+export function normalizeHinglish(text){
+ return String(text||'').toLowerCase()
+  .replace(/\b(teekha|tikha|masaledar|spicy\s+wala)\b/g,'spicy')
+  .replace(/\b(shakahari)\b/g,'veg')
+  .replace(/\b(meetha|mithai)\b/g,'dessert')
+  .replace(/\b(sasta|kam\s+budget)\b/g,'under 250')
+  .replace(/\b(jaldi)\b/g,'in 30 minutes')
+  .replace(/\b(ek)\b/g,'1').replace(/\b(do)\b/g,'2').replace(/\b(teen)\b/g,'3').replace(/\b(char)\b/g,'4')
+  .replace(/\b(dikhao|chahiye|batao|karo|lao|kuch|thoda|wala|ke\s+neeche)\b/g,' ');
+}
+
 export function interpretSearch(text,previous={}){
- const q=text.toLowerCase(), next={...previous};
+ const q=normalizeHinglish(text), next={...previous};
  const amount=q.match(/(?:under|below|less than|up to)\s*₹?\s*(\d+)(?!\d|\s*(?:minutes?|mins?)\b)/);
  if(amount)next.budget=Number(amount[1]);
  const time=q.match(/(?:in|within|under)\s*(\d+)\s*(?:minutes?|mins?)/);
@@ -26,7 +37,7 @@ export function interpretSearch(text,previous={}){
 
 export function mealTerms(text,restaurants){
  const stop=new Set(['food','meal','meals','some','something','find','order','please','spicy','mild','vegetarian','jain','under','below','minutes','minute','mins','with','from','less','than','have','want','nice','light','dinner','lunch','more','that','arrives','without','allergic','diet','free']);
- const words=new Set(text.toLowerCase().match(/[a-z]+/g)||[]);
+ const words=new Set(normalizeHinglish(text).match(/[a-z]+/g)||[]);
  const vocabulary=new Set(restaurants.flatMap(r=>[r.cuisine,...r.dishes.map(d=>d.name)])
    .flatMap(s=>s.toLowerCase().match(/[a-z]+/g)||[]).filter(w=>(w.length>3||w==='egg')&&!stop.has(w)));
  const terms=[...words].filter(w=>vocabulary.has(w)&&(w.length>3||w==='egg')&&!stop.has(w));

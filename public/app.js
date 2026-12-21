@@ -286,5 +286,87 @@ $('chat-form').onsubmit=async event=>{
  if(terms.length)searchTerms=terms;
  suggestedQuantity=requestedQuantity(q);
  await streamSearch();
+ if($('voice-read')?.checked&&'speechSynthesis' in window){
+   const last=$('messages').lastElementChild?.textContent||'';
+   if(last){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(last.replace(/^Genie:\s*/,'')))}
+ }
  }catch(e){say(e.message)}
 };
+
+// Bonus 1: Time-of-day suggestions
+(function renderTimeSuggestions(){
+ const hour=new Date().getHours();
+ let label,prompts;
+ if(hour>=5&&hour<11){label='Morning';prompts=['veg dosa under 200','light breakfast under 250','coffee and snack under 200']}
+ else if(hour>=11&&hour<16){label='Lunch';prompts=['spicy veg meal under 300','biryani under 350','jain lunch under 300']}
+ else if(hour>=16&&hour<19){label='Evening';prompts=['chaat under 200','kuch teekha veg dikhao','dessert under 200']}
+ else if(hour>=19&&hour<23){label='Dinner';prompts=['paneer dinner under 350','spicy veg under 300 in 30 minutes','mild veg meal under 300']}
+ else{label='Late night';prompts=['quick veg meal under 300','biryani under 350','dessert under 250']}
+ const box=$('time-suggestions');if(!box)return;
+ box.append(el('small',label+' picks: '));
+ for(const p of prompts){
+   const btn=el('button',p);btn.type='button';btn.className='suggest-chip';
+   btn.onclick=()=>{$('prompt').value=p;$('chat-form').requestSubmit()};
+   box.append(btn);
+ }
+})();
+
+// Bonus 2: Voice ordering (Web Speech API)
+if($('voice-btn')){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('voice-btn').hidden=true}
+ else{
+   let rec=null, listening=false, handled=false;
+   const resetBtn=()=>{listening=false;$('voice-btn').textContent='🎙 Speak'};
+   $('voice-btn').onclick=()=>{
+     if(listening&&rec){rec.stop();resetBtn();return}
+     rec=new SR();rec.lang='en-IN';rec.interimResults=false;rec.continuous=false;rec.maxAlternatives=1;
+     handled=false;listening=true;$('voice-btn').textContent='Stop…';
+     rec.onresult=e=>{
+       if(handled)return;
+       const last=e.results?.[e.results.length-1];
+       if(!last||!last.isFinal)return;
+       const text=(last[0]?.transcript||'').trim();
+       handled=true;
+       try{rec.stop()}catch{}
+       resetBtn();
+       if(text){$('prompt').value=text;$('chat-form').requestSubmit()}
+     };
+     rec.onerror=rec.onend=resetBtn;
+     try{rec.start()}catch{resetBtn()}
+   };
+ }
+}
+
+// Bonus 4: Group orders (shared link)
+let activeGroupId=new URLSearchParams(location.search).get('group')||'';
+async function refreshGroupOrder(){
+ if(!activeGroupId)return;
+ try{
+   const g=await api('group-orders/'+activeGroupId);
+   const link=$('group-link');
+   link.value=location.origin+'/?group='+activeGroupId;
+   link.hidden=false;$('btn-refresh-group').hidden=false;
+   const box=$('group-items');box.innerHTML='';
+   if(!g.items.length){box.textContent='No items in this group order yet. Share the link above!';return}
+   for(const item of g.items){
+     box.append(el('div',item.member+': '+item.name+' ×'+item.quantity+' (₹'+item.price*item.quantity+')'));
+   }
+   box.append(el('strong','Group total: ₹'+g.total+' ('+g.count+' items)'));
+ }catch(e){$('group-status').textContent=e.message}
+}
+if($('btn-create-group')){
+ $('btn-create-group').onclick=async()=>{
+   try{
+     const res=await api('group-orders','POST',{});
+     activeGroupId=res.groupId;
+     const url=location.origin+res.sharePath;
+     $('group-link').value=url;$('group-link').hidden=false;$('btn-refresh-group').hidden=false;
+     try{await navigator.clipboard.writeText(url);$('group-status').textContent='Group link created and copied!'}
+     catch{$('group-status').textContent='Group link created! Copy the URL above to share.'}
+     await refreshGroupOrder();
+   }catch(e){$('group-status').textContent=e.message}
+ };
+ $('btn-refresh-group').onclick=()=>void refreshGroupOrder();
+ if(activeGroupId)void refreshGroupOrder();
+}
