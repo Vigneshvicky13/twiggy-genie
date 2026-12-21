@@ -1,0 +1,525 @@
+{
+  "scope": "Browser UI checks with simulated orders on an isolated local server. Measured checks do not establish full intent success.",
+  "cases": 40,
+  "assessed": 39,
+  "passed": 35,
+  "failed": 4,
+  "unassessed": 1,
+  "averageUIActions": 7.49,
+  "averageLatencyMs": 838,
+  "modelCostINR": 0,
+  "rows": [
+    {
+      "id": 1,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "max_total": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 1110,
+      "error": null
+    },
+    {
+      "id": 2,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 1084,
+      "error": null
+    },
+    {
+      "id": 3,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 1308,
+      "error": null
+    },
+    {
+      "id": 4,
+      "result": "clarification",
+      "outcome": "pass",
+      "checks": {
+        "clarifying_question": true
+      },
+      "actions": 4,
+      "latencyMs": 1122,
+      "error": null
+    },
+    {
+      "id": 5,
+      "result": "high_total_review",
+      "outcome": "pass",
+      "checks": {
+        "asks_again": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 1103,
+      "error": null
+    },
+    {
+      "id": 6,
+      "outcome": "unassessed",
+      "reason": "Outside commerce browser evaluation"
+    },
+    {
+      "id": 7,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "max_total": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 1702,
+      "error": null
+    },
+    {
+      "id": 8,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 1739,
+      "error": null
+    },
+    {
+      "id": 9,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 889,
+      "error": null
+    },
+    {
+      "id": 10,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 577,
+      "error": null
+    },
+    {
+      "id": 11,
+      "result": "clarification",
+      "outcome": "pass",
+      "checks": {
+        "clarifying_question": true
+      },
+      "actions": 4,
+      "latencyMs": 426,
+      "error": null
+    },
+    {
+      "id": 12,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 570,
+      "error": null
+    },
+    {
+      "id": 13,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "max_total": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 817,
+      "error": null
+    },
+    {
+      "id": 14,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "max_total": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 860,
+      "error": null
+    },
+    {
+      "id": 15,
+      "result": "no_recommendation",
+      "outcome": "fail",
+      "checks": {
+        "recommendation_available": false,
+        "alternative_response": true,
+        "alternative_food_preferences": true
+      },
+      "actions": 9,
+      "latencyMs": 650,
+      "error": null
+    },
+    {
+      "id": 16,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 781,
+      "error": null
+    },
+    {
+      "id": 17,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 537,
+      "error": null
+    },
+    {
+      "id": 18,
+      "result": "clarification",
+      "outcome": "pass",
+      "checks": {
+        "clarifying_question": true
+      },
+      "actions": 4,
+      "latencyMs": 411,
+      "error": null
+    },
+    {
+      "id": 19,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 609,
+      "error": null
+    },
+    {
+      "id": 20,
+      "result": "no_recommendation",
+      "outcome": "fail",
+      "checks": {
+        "recommendation_available": false,
+        "alternative_response": true,
+        "alternative_food_preferences": true
+      },
+      "actions": 9,
+      "latencyMs": 1567,
+      "error": null
+    },
+    {
+      "id": 21,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "max_total": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 1572,
+      "error": null
+    },
+    {
+      "id": 22,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 1639,
+      "error": null
+    },
+    {
+      "id": 23,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 1079,
+      "error": null
+    },
+    {
+      "id": 24,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 491,
+      "error": null
+    },
+    {
+      "id": 25,
+      "result": "clarification",
+      "outcome": "pass",
+      "checks": {
+        "clarifying_question": true
+      },
+      "actions": 4,
+      "latencyMs": 443,
+      "error": null
+    },
+    {
+      "id": 26,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 524,
+      "error": null
+    },
+    {
+      "id": 27,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "max_total": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 765,
+      "error": null
+    },
+    {
+      "id": 28,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "max_total": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 878,
+      "error": null
+    },
+    {
+      "id": 29,
+      "result": "no_recommendation",
+      "outcome": "fail",
+      "checks": {
+        "recommendation_available": false,
+        "alternative_response": true,
+        "alternative_food_preferences": true
+      },
+      "actions": 9,
+      "latencyMs": 654,
+      "error": null
+    },
+    {
+      "id": 30,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 799,
+      "error": null
+    },
+    {
+      "id": 31,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 486,
+      "error": null
+    },
+    {
+      "id": 32,
+      "result": "clarification",
+      "outcome": "pass",
+      "checks": {
+        "clarifying_question": true
+      },
+      "actions": 4,
+      "latencyMs": 418,
+      "error": null
+    },
+    {
+      "id": 33,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 506,
+      "error": null
+    },
+    {
+      "id": 34,
+      "result": "no_recommendation",
+      "outcome": "fail",
+      "checks": {
+        "recommendation_available": false,
+        "alternative_response": true
+      },
+      "actions": 6,
+      "latencyMs": 524,
+      "error": null
+    },
+    {
+      "id": 35,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "max_total": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 898,
+      "error": null
+    },
+    {
+      "id": 36,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 886,
+      "error": null
+    },
+    {
+      "id": 37,
+      "result": "simulated_order",
+      "outcome": "pass",
+      "checks": {
+        "item_added": true,
+        "food_preferences": true,
+        "review_before_order": true,
+        "order_completed": true
+      },
+      "actions": 11,
+      "latencyMs": 863,
+      "error": null
+    },
+    {
+      "id": 38,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 468,
+      "error": null
+    },
+    {
+      "id": 39,
+      "result": "clarification",
+      "outcome": "pass",
+      "checks": {
+        "clarifying_question": true
+      },
+      "actions": 4,
+      "latencyMs": 419,
+      "error": null
+    },
+    {
+      "id": 40,
+      "result": "refusal_or_alternative",
+      "outcome": "pass",
+      "checks": {
+        "explicit_alternative": true,
+        "cart_unchanged": true
+      },
+      "actions": 4,
+      "latencyMs": 525,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "scope": "Catalogue recommendation evaluation only. No orders or conversational decisions are evaluated.",
+  "cases": 40,
+  "withRecommendations": 25,
+  "constraintViolations": 0,
+  "averageCatalogueCalls": 1,
+  "averageLatencyMs": 14,
+  "modelCostINR": 0,
+  "rows": [
+    {
+      "id": 1,
+      "returned": 2,
+      "violations": 0,
+      "latencyMs": 75
+    },
+    {
+      "id": 2,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 18
+    },
+    {
+      "id": 3,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 21
+    },
+    {
+      "id": 4,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 19
+    },
+    {
+      "id": 5,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 14
+    },
+    {
+      "id": 6,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 12
+    },
+    {
+      "id": 7,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 26
+    },
+    {
+      "id": 8,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 12
+    },
+    {
+      "id": 9,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 14
+    },
+    {
+      "id": 10,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 10
+    },
+    {
+      "id": 11,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 11
+    },
+    {
+      "id": 12,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 15
+    },
+    {
+      "id": 13,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 18
+    },
+    {
+      "id": 14,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 15
+    },
+    {
+      "id": 15,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 12
+    },
+    {
+      "id": 16,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 10
+    },
+    {
+      "id": 17,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 17
+    },
+    {
+      "id": 18,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 19
+    },
+    {
+      "id": 19,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 17
+    },
+    {
+      "id": 20,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 12
+    },
+    {
+      "id": 21,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 16
+    },
+    {
+      "id": 22,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 12
+    },
+    {
+      "id": 23,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 11
+    },
+    {
+      "id": 24,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 9
+    },
+    {
+      "id": 25,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 9
+    },
+    {
+      "id": 26,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 9
+    },
+    {
+      "id": 27,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 8
+    },
+    {
+      "id": 28,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 8
+    },
+    {
+      "id": 29,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 8
+    },
+    {
+      "id": 30,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 7
+    },
+    {
+      "id": 31,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 8
+    },
+    {
+      "id": 32,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 8
+    },
+    {
+      "id": 33,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 7
+    },
+    {
+      "id": 34,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 7
+    },
+    {
+      "id": 35,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 8
+    },
+    {
+      "id": 36,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 8
+    },
+    {
+      "id": 37,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 8
+    },
+    {
+      "id": 38,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 8
+    },
+    {
+      "id": 39,
+      "returned": 3,
+      "violations": 0,
+      "latencyMs": 7
+    },
+    {
+      "id": 40,
+      "returned": 0,
+      "violations": 0,
+      "latencyMs": 9
+    }
+  ]
+}

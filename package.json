@@ -1,0 +1,24 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node planner-test.js && node smoke-test.js && node persistence-test.js && node mcp-local-test.js && node mcp-http-test.js && node eval-token-mcp-test.js",
+    "mcp": "node mcp-http.js",
+    "eval": "node eval-order-flow.js",
+    "eval:catalogue": "node eval-commerce.js",
+    "eval:browser": "node browser-eval.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.76"
+  }
+}

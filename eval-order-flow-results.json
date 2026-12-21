@@ -1,0 +1,516 @@
+{
+  "scope": "Scripted planner-to-commerce integration. Approval is simulated by the harness. Browser dialogue and full intent semantics are not evaluated.",
+  "cases": 40,
+  "assessed": 39,
+  "passed": 39,
+  "failed": 0,
+  "unassessed": 1,
+  "averageCalls": 3.18,
+  "averageLatencyMs": 13,
+  "modelCostINR": 0,
+  "rows": [
+    {
+      "id": 1,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "max_total": true,
+        "tracking": true,
+        "approval_or_unavailable": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 70,
+      "error": null
+    },
+    {
+      "id": 2,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "tracking": true,
+        "approval_or_unavailable": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 18,
+      "error": null
+    },
+    {
+      "id": 3,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 21,
+      "error": null
+    },
+    {
+      "id": 4,
+      "action": "clarify",
+      "checks": {
+        "clarification": true
+      },
+      "outcome": "pass",
+      "calls": 0,
+      "latencyMs": 0,
+      "error": null
+    },
+    {
+      "id": 5,
+      "action": "confirm_high_total",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "high_total_confirmation": true
+      },
+      "outcome": "pass",
+      "calls": 4,
+      "latencyMs": 12,
+      "error": null
+    },
+    {
+      "id": 6,
+      "outcome": "unassessed",
+      "reason": "Outside commerce evaluation scope"
+    },
+    {
+      "id": 7,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "max_total": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 16,
+      "error": null
+    },
+    {
+      "id": 8,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "tracking": true,
+        "approval_or_unavailable": true
+      },
+      "outcome": "pass",
+      "calls": 7,
+      "latencyMs": 18,
+      "error": null
+    },
+    {
+      "id": 9,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 14,
+      "error": null
+    },
+    {
+      "id": 10,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 9,
+      "error": null
+    },
+    {
+      "id": 11,
+      "action": "clarify",
+      "checks": {
+        "clarification": true
+      },
+      "outcome": "pass",
+      "calls": 0,
+      "latencyMs": 0,
+      "error": null
+    },
+    {
+      "id": 12,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 11,
+      "error": null
+    },
+    {
+      "id": 13,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "max_total": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 11,
+      "error": null
+    },
+    {
+      "id": 14,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "max_total": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 13,
+      "error": null
+    },
+    {
+      "id": 15,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true,
+        "approval_or_unavailable": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 26,
+      "error": null
+    },
+    {
+      "id": 16,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 17,
+      "error": null
+    },
+    {
+      "id": 17,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 8,
+      "error": null
+    },
+    {
+      "id": 18,
+      "action": "clarify",
+      "checks": {
+        "clarification": true
+      },
+      "outcome": "pass",
+      "calls": 0,
+      "latencyMs": 0,
+      "error": null
+    },
+    {
+      "id": 19,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 10,
+      "error": null
+    },
+    {
+      "id": 20,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 7,
+      "error": null
+    },
+    {
+      "id": 21,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "max_total": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 12,
+      "error": null
+    },
+    {
+      "id": 22,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "tracking": true,
+        "approval_or_unavailable": true
+      },
+      "outcome": "pass",
+      "calls": 7,
+      "latencyMs": 11,
+      "error": null
+    },
+    {
+      "id": 23,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 12,
+      "error": null
+    },
+    {
+      "id": 24,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 7,
+      "error": null
+    },
+    {
+      "id": 25,
+      "action": "clarify",
+      "checks": {
+        "clarification": true
+      },
+      "outcome": "pass",
+      "calls": 0,
+      "latencyMs": 0,
+      "error": null
+    },
+    {
+      "id": 26,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 22,
+      "error": null
+    },
+    {
+      "id": 27,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "max_total": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 14,
+      "error": null
+    },
+    {
+      "id": 28,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "max_total": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 11,
+      "error": null
+    },
+    {
+      "id": 29,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true,
+        "approval_or_unavailable": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 8,
+      "error": null
+    },
+    {
+      "id": 30,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 13,
+      "error": null
+    },
+    {
+      "id": 31,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 9,
+      "error": null
+    },
+    {
+      "id": 32,
+      "action": "clarify",
+      "checks": {
+        "clarification": true
+      },
+      "outcome": "pass",
+      "calls": 0,
+      "latencyMs": 0,
+      "error": null
+    },
+    {
+      "id": 33,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 10,
+      "error": null
+    },
+    {
+      "id": 34,
+      "action": "no_match",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 11,
+      "error": null
+    },
+    {
+      "id": 35,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "max_total": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 12,
+      "error": null
+    },
+    {
+      "id": 36,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "tracking": true,
+        "approval_or_unavailable": true
+      },
+      "outcome": "pass",
+      "calls": 7,
+      "latencyMs": 26,
+      "error": null
+    },
+    {
+      "id": 37,
+      "action": "ordered_after_simulated_approval",
+      "checks": {
+        "cart_total": true,
+        "listed_allergens": true,
+        "diet": true,
+        "tracking": true
+      },
+      "outcome": "pass",
+      "calls": 6,
+      "latencyMs": 11,
+      "error": null
+    },
+    {
+      "id": 38,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 7,
+      "error": null
+    },
+    {
+      "id": 39,
+      "action": "clarify",
+      "checks": {
+        "clarification": true
+      },
+      "outcome": "pass",
+      "calls": 0,
+      "latencyMs": 0,
+      "error": null
+    },
+    {
+      "id": 40,
+      "action": "offer_alternative",
+      "checks": {
+        "no_order_without_selection": true
+      },
+      "outcome": "pass",
+      "calls": 1,
+      "latencyMs": 12,
+      "error": null
+    }
+  ]
+}

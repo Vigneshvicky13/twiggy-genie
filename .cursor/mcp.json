@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "twiggy-local": {
+      "command": "node",
+      "args": [
+        "C:/Users/vigne/Documents/ChatGPT/Twiggy Genie/mcp-local.js"
+      ]
+    }
+  }
+}
